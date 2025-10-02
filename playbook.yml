@@ -1,0 +1,23 @@
+- hosts: terraform-ansible
+  tasks:
+  - name: Instalando python3 e virtualenv
+    apt:
+      pkg:
+      - python3
+      - virtualenv
+      update_cache: yes
+    become: yes
+  - name: Instalando dependencias com pip(django e django rest)
+    pip:
+      virtualenv: /home/ubuntu/cursodevops/venv
+      name:
+        - django
+        - djangorestframework
+  - name: Iniciando projeto
+    shell: '. /home/ubuntu/cursodevops/venv/bin/activate; django-admin startproject setup /home/ubuntu/cursodevops/'
+  - name: Alterando hosts do settings
+    lineinfile:
+      path: /home/ubuntu/cursodevops/setup/settings.py
+      regexp: 'ALLOWED_HOSTS'
+      line: 'ALLOWED_HOSTS = ["*"]' 
+      backrefs: yes

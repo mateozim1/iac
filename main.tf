@@ -17,7 +17,13 @@ resource "aws_instance" "app_server" {
   ami           = "ami-03aa99ddf5498ceb9"
   instance_type = "t3.micro"
   key_name = "pc-farmgo"
+#   user_data = <<-EOF
+#                 #!/bin/bash
+#                 cd /home/ubuntu
+#                 echo "<h1>Mensagem a ser mostrada</h1>" > index.html
+#                 nohup busybox httpd -f -p 8080 &
+#                 EOF
   tags = {
-    Name = "Primeira instancia"
+    Name = "Terraform Ansible Python"
   }
 }
